@@ -21,3 +21,24 @@ func TestIsolated(t *testing.T) {
 		}
 	}
 }
+
+func TestListenerScope(t *testing.T) {
+	for _, addr := range []string{"", "localhost:8080", ":8080", "0.0.0.0:8080", "[::]:8080", "192.0.2.1:8080"} {
+		s := &http.Server{}
+		Attach(s, addr)()
+		if s.Handler != nil {
+			t.Fatalf("enabled for %q", addr)
+		}
+	}
+	s := &http.Server{Handler: http.NotFoundHandler()}
+	stop, err := attach(s, "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stop()
+	w := httptest.NewRecorder()
+	s.Handler.ServeHTTP(w, httptest.NewRequest("GET", "/metrics", nil))
+	if w.Code != 404 {
+		t.Fatal("metrics exposed on public listener")
+	}
+}

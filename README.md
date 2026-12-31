@@ -35,3 +35,16 @@ include credentials, user input, raw errors or file paths in messages.
 Run `make check` for formatting, vet, race tests and module verification.
 This module produces no container image. Track issues in the Tendstead
 Roadmap repository. Consumers should pin a reviewed module revision.
+
+For the standard HTTP defaults, use the following before starting a server.
+
+```go
+stopMetrics := metrics.Attach(server, os.Getenv("TENDSTEAD_METRICS_ADDR"))
+defer stopMetrics()
+```
+
+The empty default leaves the handler unchanged. Supply an explicit loopback
+or private IP and port. Wildcard binds and hostnames are rejected. Only use
+a trusted network with access restricted to the collector. No authentication
+is provided. A listener failure logs a warning and leaves the app running.
+Use New and Register directly when supplying custom metrics.
