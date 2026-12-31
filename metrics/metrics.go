@@ -48,6 +48,11 @@ func (r *Registry) Wrap(next http.Handler) http.Handler {
 		defer r.active.Dec()
 		m := httpsnoop.CaptureMetrics(next, w, req)
 		route := req.Pattern
+		// ServeMux can synthesize a concrete path during redirection.
+		// Discard it before inspecting the pattern, including CONNECT.
+		if req.Method == "CONNECT" || (m.Code >= 300 && m.Code < 400) {
+			route = "redirect_or_tunnel"
+		}
 		if _, path, ok := strings.Cut(route, " "); ok {
 			route = path
 		}

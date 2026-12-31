@@ -42,3 +42,16 @@ func TestListenerScope(t *testing.T) {
 		t.Fatal("metrics exposed on public listener")
 	}
 }
+
+func TestRedirectPatternIsNeverExported(t *testing.T) {
+	r := New()
+	r.Wrap(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		req.Pattern = "/private/"
+		w.WriteHeader(http.StatusTemporaryRedirect)
+	})).ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("GET", "/private", nil))
+	w := httptest.NewRecorder()
+	r.Handler().ServeHTTP(w, httptest.NewRequest("GET", "/metrics", nil))
+	if strings.Contains(w.Body.String(), "/private") {
+		t.Fatal("concrete redirect leaked")
+	}
+}
