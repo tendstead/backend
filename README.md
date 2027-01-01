@@ -48,3 +48,11 @@ or private IP and port. Wildcard binds and hostnames are rejected. Only use
 a trusted network with access restricted to the collector. No authentication
 is provided. A listener failure logs a warning and leaves the app running.
 Use New and Register directly when supplying custom metrics.
+
+## HTTP lifecycle
+
+Use `httpserver.Run(ctx, server, 10*time.Second)` for a plain HTTP listener.
+The application supplies the address, handler, timeouts and cancellation signal.
+Cancel the context to drain requests before closing database pools. A deadline
+forces remaining connections closed and returns the shutdown error. Applications
+with hijacked connections must handle their own protocol shutdown.
