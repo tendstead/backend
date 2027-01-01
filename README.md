@@ -56,3 +56,18 @@ or private IP and port. Wildcard binds and hostnames are rejected. Only use
 a trusted network with access restricted to the collector. No authentication
 is provided. A listener failure logs a warning and leaves the app running.
 Use New and Register directly when supplying custom metrics.
+
+## Release the Go module
+
+After review and merge, open **Actions → Release Go module → Run workflow**
+on `main`. Choose `minor` for the first release (`v0.1.0`). Later, choose
+`patch` for fixes, `minor` for new features, or `major` when committing to
+the v1 API. Moving to v2 requires a module path change.
+
+The workflow runs the same checks as a pull request before tagging the
+tested commit and publishing GitHub release notes. The tag is immediately
+available to Go consumers. If publication fails, rerun the original run
+to reuse its version. A fresh dispatch allocates another version.
+
+Consumers can select a published version with
+`go get github.com/tendstead/backend@v0.1.0` and then run `go mod tidy`.
