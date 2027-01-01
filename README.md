@@ -6,6 +6,14 @@ The first components cover structured logging, health checks and private
 metrics. Each application owns its domain logic and can run without a monitoring
 service. Shared behavior belongs here with tests and small integration examples.
 
+## HTTP lifecycle
+
+Use `httpserver.Run(ctx, server, 10*time.Second)` for a plain HTTP listener.
+The application supplies the address, handler, timeouts and cancellation signal.
+Cancel the context to drain requests before closing database pools. A deadline
+forces remaining connections closed and returns the shutdown error. Applications
+with hijacked connections must handle their own protocol shutdown.
+
 ## Integrating a Go service
 
 Use a registry per server. Keep the management mux private and leave its
