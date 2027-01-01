@@ -11,6 +11,6 @@ jobs:
       statuses: read
       contents: write
       pull-requests: read
-    uses: tendstead/build-tools/.github/workflows/dependabot-merge.yml@61a4bafc06bf2c57fa8011e18a16674175ff75801a16f9467fcfb19f257a0fac
+    uses: tendstead/build-tools/.github/workflows/dependabot-merge.yml@f0b0fb5c9711755dad0a9c85dd03b96b1bb4a7473d4e878ece26f3323e689750
     with:
       merge-method: squash
