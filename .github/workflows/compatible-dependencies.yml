@@ -1,0 +1,16 @@
+name: Compatible dependency updates
+on:
+  workflow_run:
+    workflows: ["Checks"]
+    types: [completed]
+permissions: {}
+jobs:
+  compatible:
+    permissions:
+      checks: read
+      statuses: read
+      contents: write
+      pull-requests: read
+    uses: tendstead/build-tools/.github/workflows/dependabot-merge.yml@f0b0fb5c9711755dad0a9c85dd03b96b1bb4a7473d4e878ece26f3323e689750
+    with:
+      merge-method: squash
